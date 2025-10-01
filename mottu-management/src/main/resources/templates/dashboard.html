@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head th:replace="~{fragments/head :: head(title='Dashboard')}"></head>
+<body>
+    <div th:replace="~{fragments/header :: header}"></div>
+
+    <div class="container mt-4">
+        <h1><i class="fas fa-tachometer-alt"></i> Dashboard</h1>
+
+        <!-- Métricas -->
+        <div class="row mt-4">
+            <div class="col-md-3">
+                <div class="card text-white bg-primary">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="fas fa-motorcycle"></i> Total de Motos</h5>
+                        <h2 th:text="${totalMotos}" class="card-text">0</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-success">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="fas fa-check-circle"></i> Disponíveis</h5>
+                        <h2 th:text="${motosDisponiveis}" class="card-text">0</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-warning">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="fas fa-battery-quarter"></i> Bateria Baixa</h5>
+                        <h2 th:text="${motosBateriaBaixa}" class="card-text">0</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-info">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="fas fa-map-marker-alt"></i> Filiais</h5>
+                        <h2 class="card-text">100+</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ações Rápidas -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0"><i class="fas fa-bolt"></i> Ações Rápidas</h5>
+                    </div>
+                    <div class="card-body">
+                        <a th:href="@{/motos/nova}" class="btn btn-success me-2">
+                            <i class="fas fa-plus"></i> Nova Moto
+                        </a>
+                        <a th:href="@{/motos}" class="btn btn-primary me-2">
+                            <i class="fas fa-list"></i> Listar Motos
+                        </a>
+                        <a href="#" class="btn btn-info">
+                            <i class="fas fa-map"></i> Mapa do Pátio
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lista de Motos Recentes -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0"><i class="fas fa-motorcycle"></i> Motos Recentes</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Placa</th>
+                                        <th>Modelo</th>
+                                        <th>Status</th>
+                                        <th>Localização</th>
+                                        <th>Bateria</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="moto : ${motos}">
+                                        <td th:text="${moto.placa}"></td>
+                                        <td th:text="${moto.modelo}"></td>
+                                        <td>
+                                            <span th:class="${moto.status == 'DISPONIVEL'} ? 'badge bg-success' : 
+                                                           ${moto.status == 'ALUGADA'} ? 'badge bg-primary' : 
+                                                           ${moto.status == 'MANUTENCAO'} ? 'badge bg-warning' : 'badge bg-danger'"
+                                                  th:text="${moto.status}">
+                                            </span>
+                                        </td>
+                                        <td th:text="${moto.localizacao}"></td>
+                                        <td>
+                                            <div class="progress" style="height: 20px;">
+                                                <div th:class="${moto.bateria > 70} ? 'progress-bar bg-success' : 
+                                                              ${moto.bateria > 30} ? 'progress-bar bg-warning' : 'progress-bar bg-danger'"
+                                                     th:style="'width: ' + ${moto.bateria} + '%;'"
+                                                     th:text="${moto.bateria} + '%'">
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <a th:href="@{/motos/editar/{id}(id=${moto.id})}" 
+                                               class="btn btn-sm btn-outline-primary">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
